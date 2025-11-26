@@ -340,6 +340,9 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (void)rotationToDirection:(JPImageresizerRotationDirection)direction;
 
+- (void)rightRotation;
+
+- (void)leftRotation;
 /**
  * 垂直镜像（沿着Y轴旋转180）
  * 设置该值会调用 -setVerticalityMirror: animated: 方法（isAnimated = YES）

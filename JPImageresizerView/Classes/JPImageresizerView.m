@@ -954,6 +954,61 @@
     [self __rotationToDirection:direction angle:angle];
 }
 
+- (void)leftRotation {
+    if (self.frameView.isPrepareToScale) {
+        JPIRLog(@"jp_tip: 裁剪区域预备缩放至适合位置，旋转功能暂不可用，此时应该将旋转按钮设为不可点或隐藏");
+        return;
+    }
+    
+    // 如果只进行了单一方向的镜像翻转，那么旋转时为相反的方向（视觉上为相反的方向）
+    BOOL isSingleMirror = _verticalityMirror != _horizontalMirror;
+    NSInteger directionIndex = self.directionIndex + (isSingleMirror ? -1 : 1);
+    
+    NSInteger maxIndex = self.allDirections.count - 1;
+    NSInteger minIndex = 0;
+    if (directionIndex < minIndex) {
+        directionIndex = maxIndex;
+    } else if (directionIndex > maxIndex) {
+        directionIndex = minIndex;
+    }
+    self.directionIndex = directionIndex;
+    
+    JPImageresizerRotationDirection direction = [self.allDirections[directionIndex] integerValue];
+    CGFloat angle = M_PI_2 * (isSingleMirror ? -1 : 1) * (self.isClockwiseRotation ? 1 : -1);
+    [self __rotationToDirection:direction angle:angle];
+}
+
+- (void)rightRotation {
+    if (self.frameView.isPrepareToScale) {
+        JPIRLog(@"jp_tip: 裁剪区域预备缩放至适合位置，旋转功能暂不可用，此时应该将旋转按钮设为不可点或隐藏");
+        return;
+    }
+    
+    // 如果只进行了单一方向的镜像翻转，那么旋转时为相反的方向（视觉上为相反的方向）
+    BOOL isSingleMirror = _verticalityMirror != _horizontalMirror;
+    
+    // 逆时针旋转时，调整方向的逻辑
+    NSInteger directionIndex = self.directionIndex + (isSingleMirror ? -1 : 1);
+    
+    NSInteger maxIndex = self.allDirections.count - 1;
+    NSInteger minIndex = 0;
+    if (directionIndex < minIndex) {
+        directionIndex = maxIndex;
+    } else if (directionIndex > maxIndex) {
+        directionIndex = minIndex;
+    }
+    self.directionIndex = directionIndex;
+    
+    JPImageresizerRotationDirection direction = [self.allDirections[directionIndex] integerValue];
+    
+    // 逆时针旋转 90 度
+    CGFloat angle = -M_PI_2 * (isSingleMirror ? 1 : -1); // 逆时针旋转 90 度
+    [self __rotationToDirection:direction angle:angle];
+}
+
+
+
+
 #define DegreesToRadians(degrees) ((degrees) * M_PI / 180.0)
 
 
